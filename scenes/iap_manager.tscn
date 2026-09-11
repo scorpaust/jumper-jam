@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dp7v22q0b3ih2"]
+
+[ext_resource type="Script" path="res://scripts/iap_manager.gd" id="1_0p17a"]
+
+[node name="IAPManager" type="Node"]
+script = ExtResource("1_0p17a")

@@ -1,0 +1,110 @@
+[gd_scene load_steps=7 format=3 uid="uid://ucw8e7vp0w5t"]
+
+[ext_resource type="Script" path="res://scripts/tutorial_screen.gd" id="1_base"]
+[ext_resource type="Texture2D" uid="uid://dcmfce0igpfx8" path="res://assets/textures/ui/Box01.png" id="2_box"]
+[ext_resource type="PackedScene" uid="uid://dxsjskd1pjkg3" path="res://scenes/screen_button.tscn" id="3_btn"]
+[ext_resource type="Texture2D" uid="uid://c5rfn46lmvcqv" path="res://assets/textures/ui/Box04.png" id="4_btnbg"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_title"]
+font_size = 60
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_tip"]
+font_size = 34
+font_color = Color(0, 0, 0, 1)
+
+[node name="TutorialScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_base")
+
+[node name="Box" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -238.5
+offset_top = -358.0
+offset_right = 238.5
+offset_bottom = 358.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_box")
+expand_mode = 1
+
+[node name="Title" type="Label" parent="Box"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -220.0
+offset_top = 40.0
+offset_right = 220.0
+offset_bottom = 105.0
+grow_horizontal = 2
+text = "How To Play"
+label_settings = SubResource("LabelSettings_title")
+horizontal_alignment = 1
+
+[node name="Tip1" type="Label" parent="Box"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -200.0
+offset_top = 190.0
+offset_right = 200.0
+offset_bottom = 330.0
+grow_horizontal = 2
+text = "Tilt your phone left and right to move."
+label_settings = SubResource("LabelSettings_tip")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Tip2" type="Label" parent="Box"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -200.0
+offset_top = 380.0
+offset_right = 200.0
+offset_bottom = 520.0
+grow_horizontal = 2
+text = "Land on platforms to jump automatically — keep climbing!"
+label_settings = SubResource("LabelSettings_tip")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="TutorialGotIt" parent="Box" instance=ExtResource("3_btn")]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -135.0
+offset_top = 590.0
+offset_right = 135.0
+offset_bottom = 660.0
+grow_horizontal = 2
+texture_normal = ExtResource("4_btnbg")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="Box/TutorialGotIt"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "GOT IT!"
+label_settings = SubResource("LabelSettings_tip")
+horizontal_alignment = 1
+vertical_alignment = 1

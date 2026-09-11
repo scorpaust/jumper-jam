@@ -25,7 +25,11 @@ var highscore: int = 0
 
 var save_file_path = "user://highscore.save"
 
-var new_skin_unlocked = false
+var equipped_skin_save_path = "user://equipped_skin.save"
+
+var unlocked_skins = {1: true} # skin_id -> owned; skin 1 is free
+
+var equipped_skin: int = 1
 
 func _ready():
 	hud.visible = false
@@ -46,8 +50,9 @@ func _ready():
 	hud.set_score(0)
 	
 	hud.pause_game.connect(_on_hud_pause_game)
-	
+
 	load_score()
+	load_equipped_skin()
 	
 func _on_hud_pause_game():
 	pause_game.emit()
@@ -72,8 +77,8 @@ func _process(_delta):
 	if Input.is_action_just_pressed("reset"):
 		get_tree().reload_current_scene()
 	if player:
-		if score < (viewport_size.y - player.global_position.y):
-			score = (viewport_size.y - player.global_position.y)
+		if score < (player_spawn_pos.y - player.global_position.y):
+			score = (player_spawn_pos.y - player.global_position.y)
 			hud.set_score(score)
 		
 func new_game():
@@ -83,8 +88,7 @@ func new_game():
 	player.died.connect(_on_player_died)
 	add_child(player)
 	
-	if new_skin_unlocked:
-		player.use_new_skin()
+	player.use_skin(equipped_skin)
 	
 	camera = camera_scene.instantiate()
 	camera.setup_camera(player)
@@ -129,3 +133,22 @@ func load_score():
 		file.close
 	else:
 		highscore = 0
+
+func unlock_skin(skin_id: int):
+	unlocked_skins[skin_id] = true
+
+func equip_skin(skin_id: int):
+	if unlocked_skins.has(skin_id):
+		equipped_skin = skin_id
+		save_equipped_skin()
+
+func save_equipped_skin():
+	var file = FileAccess.open(equipped_skin_save_path, FileAccess.WRITE)
+	file.store_var(equipped_skin)
+	file.close()
+
+func load_equipped_skin():
+	if FileAccess.file_exists(equipped_skin_save_path):
+		var file = FileAccess.open(equipped_skin_save_path, FileAccess.READ)
+		equipped_skin = file.get_var()
+		file.close()

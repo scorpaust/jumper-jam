@@ -24,4 +24,3 @@ func stop_sound(sound_name):
 		if sound_player.playing:
 			sound_player.stop()
 			return
-

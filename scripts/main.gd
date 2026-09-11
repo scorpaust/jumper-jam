@@ -2,6 +2,7 @@ extends Node
 
 @onready var game = $Game
 @onready var screens = $Screens
+@onready var iap_manager = $IAPManager
 
 var game_in_progress: bool = false
 
@@ -15,11 +16,26 @@ func _ready():
 	game.pause_game.connect(_on_game_pause_game, CONNECT_PERSIST)
 	
 	#IAP Signals
-	screens.purchase_skin.connect(_on_screens_purchase_skin)
+	iap_manager.skin_unlocked.connect(_on_iap_manager_skin_unlocked)
+	screens.skin_card_pressed.connect(_on_screens_skin_card_pressed)
+	screens.shop_opened.connect(_on_screens_shop_opened)
+	screens.reset_purchases.connect(_on_screens_reset_purchases)
 
-func _on_screens_purchase_skin():
-	if game.new_skin_unlocked == false:
-		game.new_skin_unlocked = true
+func _on_screens_skin_card_pressed(skin_id: int):
+	if game.unlocked_skins.has(skin_id):
+		game.equip_skin(skin_id)
+	else:
+		iap_manager.purchase_skin(skin_id)
+	screens.refresh_shop(game.unlocked_skins, game.equipped_skin)
+
+func _on_screens_shop_opened():
+	screens.refresh_shop(game.unlocked_skins, game.equipped_skin)
+
+func _on_iap_manager_skin_unlocked(skin_id: int, equip: bool):
+	game.unlock_skin(skin_id)
+	if equip:
+		game.equip_skin(skin_id)
+	screens.refresh_shop(game.unlocked_skins, game.equipped_skin)
 
 func _on_window_event(event):
 	match event:
@@ -53,6 +69,9 @@ func _on_screens_delete_level():
 	game_in_progress = false
 	SoundFx.stop_sound("Level")
 	game.reset_game()
+
+func _on_screens_reset_purchases():
+	iap_manager.reset_purchases()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):

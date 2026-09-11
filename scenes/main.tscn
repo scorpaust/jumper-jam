@@ -1,8 +1,9 @@
-[gd_scene load_steps=4 format=3 uid="uid://bsim8retjphqk"]
+[gd_scene load_steps=5 format=3 uid="uid://bsim8retjphqk"]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_87m7d"]
 [ext_resource type="PackedScene" uid="uid://dyer1ddlv5kgd" path="res://scenes/game.tscn" id="1_icvbw"]
 [ext_resource type="PackedScene" uid="uid://5j4vc5q0crbi" path="res://scenes/screens.tscn" id="2_0bs14"]
+[ext_resource type="PackedScene" uid="uid://dp7v22q0b3ih2" path="res://scenes/iap_manager.tscn" id="4_k8hob"]
 
 [node name="Main" type="Node"]
 script = ExtResource("1_87m7d")
@@ -10,3 +11,5 @@ script = ExtResource("1_87m7d")
 [node name="Game" parent="." instance=ExtResource("1_icvbw")]
 
 [node name="Screens" parent="." instance=ExtResource("2_0bs14")]
+
+[node name="IAPManager" parent="." instance=ExtResource("4_k8hob")]

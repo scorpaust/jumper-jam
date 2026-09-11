@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://cuyhjv4qqvfx2"]
+[gd_scene load_steps=10 format=3 uid="uid://cuyhjv4qqvfx2"]
 
 [ext_resource type="Texture2D" uid="uid://cn3g56i623wcv" path="res://assets/textures/ui/Box02.png" id="1_654w0"]
 [ext_resource type="Script" path="res://scripts/base_screen.gd" id="1_m0ymd"]
@@ -7,6 +7,12 @@
 [ext_resource type="Texture2D" uid="uid://beni3ra3par40" path="res://assets/textures/ui/RestartBtn.png" id="4_wwmds"]
 [ext_resource type="Texture2D" uid="uid://drxsjuoo3puqp" path="res://assets/textures/ui/menuBtn.png" id="5_jvnu1"]
 [ext_resource type="Texture2D" uid="uid://buw762gxhnn8c" path="res://assets/textures/ui/Closebtn.png" id="6_dew0s"]
+[ext_resource type="Texture2D" uid="uid://utgujvsfpn4e" path="res://assets/textures/ui/EmptyBtn.png" id="7_rateus"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_rateus"]
+font_size = 22
+outline_size = 3
+outline_color = Color(0, 0, 0, 1)
 
 [node name="PauseScreen" type="Control"]
 layout_mode = 3
@@ -90,6 +96,34 @@ grow_horizontal = 2
 grow_vertical = 2
 texture_normal = ExtResource("5_jvnu1")
 stretch_mode = 0
+
+[node name="PauseRateUs" parent="Box" instance=ExtResource("3_xye0o")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -92.0
+offset_top = 118.5
+offset_right = 88.0
+offset_bottom = 167.5
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("7_rateus")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="Box/PauseRateUs"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "RATE US"
+label_settings = SubResource("LabelSettings_rateus")
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="PauseClose" parent="Box" instance=ExtResource("3_xye0o")]
 layout_mode = 1

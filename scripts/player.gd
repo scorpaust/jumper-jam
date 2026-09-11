@@ -22,6 +22,10 @@ var viewport_size
 
 var use_accelerometer = false
 
+var accelerometer_deadzone = 0.5
+
+var accelerometer_smoothing = 8.0
+
 var dead = false
 
 var fall_anim_name = "fall"
@@ -46,17 +50,20 @@ func _process(_delta):
 		if animator.current_animation != jump_anim_name:
 			animator.play(jump_anim_name)
 
-func _physics_process(_delta):
-	
+func _physics_process(delta):
+
 	velocity.y += gravity
-	
+
 	if velocity.y > max_fall_velocity:
 		velocity.y = max_fall_velocity
-	
-	if !dead:	
+
+	if !dead:
 		if use_accelerometer:
-			var mobile_input = Input.get_accelerometer()
-			velocity.x = mobile_input.x * accelerometer_speed
+			var tilt = Input.get_accelerometer().x
+			if abs(tilt) < accelerometer_deadzone:
+				tilt = 0.0
+			var target_velocity_x = tilt * accelerometer_speed
+			velocity.x = lerp(velocity.x, target_velocity_x, clampf(accelerometer_smoothing * delta, 0.0, 1.0))
 		else:
 			var direction = Input.get_axis("move_left", "move_right")
 			if direction:
@@ -90,8 +97,26 @@ func die():
 		died.emit()
 		SoundFx.play("Fall")
 
-func use_new_skin():
-	fall_anim_name = "fall_red"
-	jump_anim_name = "jump_red"
+const SKIN_ANIM_NAMES = {
+	1: {"fall": "fall", "jump": "jump"},
+	2: {"fall": "fall_red", "jump": "jump_red"},
+	3: {"fall": "fall_skin3", "jump": "jump_skin3"},
+	4: {"fall": "fall_skin4", "jump": "jump_skin4"},
+	5: {"fall": "fall_skin5", "jump": "jump_skin5"},
+}
+
+const SKIN_IDLE_TEXTURES = {
+	1: preload("res://assets/textures/character/Skin1Idle.png"),
+	2: preload("res://assets/textures/character/Skin2Idle.png"),
+	3: preload("res://assets/textures/character/Skin3Idle.png"),
+	4: preload("res://assets/textures/character/Skin4Idle.png"),
+	5: preload("res://assets/textures/character/Skin5Idle.png"),
+}
+
+func use_skin(skin_id: int):
+	if !SKIN_ANIM_NAMES.has(skin_id):
+		return
+	fall_anim_name = SKIN_ANIM_NAMES[skin_id].fall
+	jump_anim_name = SKIN_ANIM_NAMES[skin_id].jump
 	if sprite:
-		sprite.texture = preload("res://assets/textures/character/Skin2Idle.png")
+		sprite.texture = SKIN_IDLE_TEXTURES[skin_id]
