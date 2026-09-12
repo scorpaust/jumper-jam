@@ -17,6 +17,7 @@ func _ready():
 	
 	#IAP Signals
 	iap_manager.skin_unlocked.connect(_on_iap_manager_skin_unlocked)
+	iap_manager.purchases_reset.connect(_on_iap_manager_purchases_reset)
 	screens.skin_card_pressed.connect(_on_screens_skin_card_pressed)
 	screens.shop_opened.connect(_on_screens_shop_opened)
 	screens.reset_purchases.connect(_on_screens_reset_purchases)
@@ -35,6 +36,10 @@ func _on_iap_manager_skin_unlocked(skin_id: int, equip: bool):
 	game.unlock_skin(skin_id)
 	if equip:
 		game.equip_skin(skin_id)
+	screens.refresh_shop(game.unlocked_skins, game.equipped_skin)
+
+func _on_iap_manager_purchases_reset():
+	game.reset_skins()
 	screens.refresh_shop(game.unlocked_skins, game.equipped_skin)
 
 func _on_window_event(event):

@@ -137,6 +137,10 @@ func load_score():
 func unlock_skin(skin_id: int):
 	unlocked_skins[skin_id] = true
 
+func reset_skins():
+	unlocked_skins = {1: true}
+	equip_skin(1)
+
 func equip_skin(skin_id: int):
 	if unlocked_skins.has(skin_id):
 		equipped_skin = skin_id

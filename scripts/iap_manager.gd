@@ -1,6 +1,7 @@
 extends Node
 
 signal skin_unlocked(skin_id: int, equip: bool)
+signal purchases_reset
 
 var billing_client: BillingClient = null
 
@@ -85,6 +86,7 @@ func reset_purchases():
 		for sku in skin_tokens.keys():
 			billing_client.consume_purchase(skin_tokens[sku])
 		skin_tokens.clear()
+	purchases_reset.emit()
 
 func _handle_purchase(purchase: Dictionary, auto_equip: bool):
 	var purchase_sku = purchase["product_ids"][0]
